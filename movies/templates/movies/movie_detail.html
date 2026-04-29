@@ -1,0 +1,12 @@
+{% extends 'movies/base.html' %}
+{% block content %}
+  <h2>{{ movie.title }}</h2>
+  <p><strong>Описание:</strong> {{ movie.description|default:"—" }}</p>
+  <p><strong>Длительность:</strong> {{ movie.duration }} мин.</p>
+  <p><strong>Рейтинг:</strong> {% if movie.rating %}{{ movie.rating }}/10{% else %}—{% endif %}</p>
+  <p><strong>Статус:</strong> {% if movie.watched %}Просмотрено{% else %}Не просмотрено{% endif %}</p>
+  <p><strong>Добавлено:</strong> {{ movie.created_at|date:"d.m.Y H:i" }}</p>
+  <a href="{% url 'movie-edit' movie.pk %}" class="btn btn-warning">Редактировать</a>
+  <a href="{% url 'movie-delete' movie.pk %}" class="btn btn-danger">Удалить</a>
+  <a href="{% url 'movie-list' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}

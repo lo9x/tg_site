@@ -1,0 +1,40 @@
+{% extends 'movies/base.html' %}
+{% block content %}
+  {% if movies %}
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Название</th>
+          <th>Длит. (мин)</th>
+          <th>Рейтинг</th>
+          <th>Статус</th>
+          <th>Добавлено</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for movie in movies %}
+        <tr>
+          <td><a href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a></td>
+          <td>{{ movie.duration }}</td>
+          <td>{% if movie.rating %}{{ movie.rating }}{% else %}-{% endif %}</td>
+          <td>
+            {% if movie.watched %}
+              <span class="badge bg-success">Просмотрено</span>
+            {% else %}
+              <span class="badge bg-secondary">Не просмотрено</span>
+            {% endif %}
+          </td>
+          <td>{{ movie.created_at|date:"d.m.Y H:i" }}</td>
+          <td>
+            <a href="{% url 'movie-edit' movie.pk %}" class="btn btn-sm btn-warning">Ред.</a>
+            <a href="{% url 'movie-delete' movie.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Пока ничего не добавлено.</p>
+  {% endif %}
+{% endblock %}
